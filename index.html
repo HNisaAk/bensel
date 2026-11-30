@@ -326,6 +326,27 @@
       word-break: break-word;
     }
 
+    .gb-song-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .gb-song-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
     /* Alt Bilgi */
     footer {
       margin-top: 48px;
@@ -390,6 +411,17 @@
     <!-- Projeler ve Uğraşlar -->
     <h2 class="section-title">Üzerinde Çalıştıklarım</h2>
     <section class="grid">
+      <a class="item-card" href="https://hnisaak.github.io/sinifsal/" target="_blank" rel="noopener">
+        <div>
+          <h3>Sınıfsal <span>↗</span></h3>
+          <p>Ders içi belge paylaşımı, süreli sınıf panosu, hızlı QR erişimi ve öğrenci proje meydanı sunan ortak sınıf portalı.</p>
+        </div>
+        <div class="tags">
+          <span>Sınıf Panosu</span>
+          <span>Meydan</span>
+        </div>
+      </a>
+
       <a class="item-card" href="https://hnisaak.github.io/booksy/" target="_blank" rel="noopener">
         <div>
           <h3>Booksy <span>↗</span></h3>
@@ -414,23 +446,23 @@
 
       <div class="item-card">
         <div>
-          <h3>Sosyal Hizmet & Gönüllülük</h3>
-          <p>Üniversitemdeki Sosyal Hizmet Kulübü'nde aktif olarak yer alıyor; TEGV ve Yeşilay gibi kurumlarla çocuk ve topluluk odaklı gönüllü çalışmalara katılıyorum.</p>
+          <h3>İZÜ Sosyal Hizmet Kulübü</h3>
+          <p>Yönetim ve tasarım ekibi üyesi olarak kulüp etkinliklerinin görsel iletişimini, dijital duyurularını ve ekip tanıtım içeriklerini hazırlıyorum.</p>
         </div>
         <div class="tags">
-          <span>Kulüp</span>
-          <span>Gönüllülük</span>
+          <span>Yönetim</span>
+          <span>Tasarım</span>
         </div>
       </div>
 
       <div class="item-card">
         <div>
-          <h3>Şu An</h3>
-          <p>Derslerime ve saha gözlemlerime odaklanıyor, bolca okuyor ve yeni şeyler öğrenmeye devam ediyorum.</p>
+          <h3>Gönüllülük Çalışmaları</h3>
+          <p>TEGV ve Yeşilay gibi kurumlarla çocuklar, gençler ve topluluk odaklı saha etkinlikleri ile farkındalık atölyelerinde aktif rol alıyorum.</p>
         </div>
         <div class="tags">
-          <span>İstanbul</span>
-          <span>2026</span>
+          <span>TEGV</span>
+          <span>Yeşilay</span>
         </div>
       </div>
     </section>
@@ -441,6 +473,7 @@
       <form id="gb-form" class="gb-form">
         <input id="gb-name" class="gb-input" type="text" maxlength="30" placeholder="Adın veya takma adın" required />
         <textarea id="gb-message" class="gb-textarea" maxlength="200" placeholder="Deftere kısa bir iz bırak..." required></textarea>
+        <input id="gb-song" class="gb-input" type="text" placeholder="Şarkı ithaf et — Spotify veya YouTube linki (isteğe bağlı)" />
         <div class="gb-form-footer">
           <span id="gb-status" class="gb-status">En fazla 200 karakter</span>
           <button id="gb-submit" class="btn" type="submit">Not bırak</button>
@@ -538,10 +571,41 @@
     document.getElementById("next-note").addEventListener("click", showRandomNote);
     showRandomNote();
 
+    // Spotify & YouTube Bağlantı Doğrulama
+    function parseSongLink(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return { valid: true, url: "", platform: "" };
+
+      const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      try {
+        const parsed = new URL(withProto);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+          return { valid: false };
+        }
+        const host = parsed.hostname.toLowerCase();
+        if (host === "open.spotify.com" || host === "spotify.com") {
+          return { valid: true, url: parsed.href, platform: "Spotify" };
+        }
+        if (
+          host === "youtu.be" ||
+          host === "youtube.com" ||
+          host === "www.youtube.com" ||
+          host === "m.youtube.com" ||
+          host === "music.youtube.com"
+        ) {
+          return { valid: true, url: parsed.href, platform: "YouTube" };
+        }
+        return { valid: false };
+      } catch {
+        return { valid: false };
+      }
+    }
+
     // Misafir Defteri
     const gbForm = document.getElementById("gb-form");
     const gbName = document.getElementById("gb-name");
     const gbMessage = document.getElementById("gb-message");
+    const gbSong = document.getElementById("gb-song");
     const gbSubmit = document.getElementById("gb-submit");
     const gbStatus = document.getElementById("gb-status");
     const gbList = document.getElementById("gb-list");
@@ -562,15 +626,23 @@
       const message = gbMessage.value.trim();
       if (!name || !message) return;
 
+      const songCheck = parseSongLink(gbSong.value);
+      if (!songCheck.valid) {
+        gbStatus.textContent = "Lütfen geçerli bir Spotify veya YouTube linki gir.";
+        return;
+      }
+
       gbSubmit.disabled = true;
       gbStatus.textContent = "Gönderiliyor...";
       try {
         await addDoc(collection(db, "guestbook"), {
           name,
           message,
+          songUrl: songCheck.url,
           createdAt: serverTimestamp()
         });
         gbMessage.value = "";
+        gbSong.value = "";
         gbStatus.textContent = "Notun deftere eklendi!";
       } catch (err) {
         gbStatus.textContent = "Gönderilemedi. Firestore izinlerini kontrol et.";
@@ -614,6 +686,20 @@
         msgEl.textContent = data.message || "";
 
         entry.append(head, msgEl);
+
+        if (data.songUrl) {
+          const parsedSong = parseSongLink(data.songUrl);
+          if (parsedSong.valid && parsedSong.url) {
+            const songLink = document.createElement("a");
+            songLink.className = "gb-song-link";
+            songLink.href = parsedSong.url;
+            songLink.target = "_blank";
+            songLink.rel = "noopener noreferrer";
+            songLink.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>${parsedSong.platform}'da Dinle ↗</span>`;
+            entry.appendChild(songLink);
+          }
+        }
+
         gbList.appendChild(entry);
       });
     }, (err) => {
