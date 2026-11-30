@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr" data-theme="rose">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -379,8 +379,8 @@
     <header class="topbar">
       <div class="brand">bensel.</div>
       <div class="theme-switcher" role="group" aria-label="Tema seçimi">
-        <button class="theme-btn active" data-set-theme="light">Gündüz</button>
-        <button class="theme-btn" data-set-theme="rose">Toz Pembe</button>
+        <button class="theme-btn active" data-set-theme="rose">Toz Pembe</button>
+        <button class="theme-btn" data-set-theme="light">Gündüz</button>
         <button class="theme-btn" data-set-theme="dark">Gece</button>
       </div>
     </header>
@@ -390,8 +390,8 @@
       <h1>Merhaba, ben Nisa.</h1>
       <p>
         İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümü 2. sınıf öğrencisiyim.
-        İnsan hikâyelerini dinlemeyi, sahada olmayı ve gönüllü çalışmalarla topluma dokunmayı seviyorum.
-        Burası benim dijital defterim.
+        Üniversitemdeki Sosyal Hizmet Kulübü'nde aktif olarak yer alıyor; insan hikâyelerini dinlemeyi,
+        sahada olmayı ve gönüllü çalışmalarla topluma dokunmayı seviyorum. Burası benim dijital defterim.
       </p>
     </section>
 
@@ -408,7 +408,7 @@
       </div>
     </section>
 
-    <!-- Projeler ve Uğraşlar -->
+    <!-- Üzerinde Çalıştıklarım -->
     <h2 class="section-title">Üzerinde Çalıştıklarım</h2>
     <section class="grid">
       <a class="item-card" href="https://hnisaak.github.io/sinifsal/" target="_blank" rel="noopener">
@@ -443,26 +443,30 @@
           <span>Arşiv</span>
         </div>
       </a>
+    </section>
 
+    <!-- Gönüllülükler -->
+    <h2 class="section-title">Gönüllülükler</h2>
+    <section class="grid">
       <div class="item-card">
         <div>
-          <h3>İZÜ Sosyal Hizmet Kulübü</h3>
-          <p>Yönetim ve tasarım ekibi üyesi olarak kulüp etkinliklerinin görsel iletişimini, dijital duyurularını ve ekip tanıtım içeriklerini hazırlıyorum.</p>
+          <h3>TEGV</h3>
+          <p>Türkiye Eğitim Gönüllüleri Vakfı etkinliklerinde çocuklarla oyun, sanat ve yaratıcı öğrenme atölyelerinde gönüllü olarak yer alıyorum.</p>
         </div>
         <div class="tags">
-          <span>Yönetim</span>
-          <span>Tasarım</span>
+          <span>Eğitim</span>
+          <span>Çocuk</span>
         </div>
       </div>
 
       <div class="item-card">
         <div>
-          <h3>Gönüllülük Çalışmaları</h3>
-          <p>TEGV ve Yeşilay gibi kurumlarla çocuklar, gençler ve topluluk odaklı saha etkinlikleri ile farkındalık atölyelerinde aktif rol alıyorum.</p>
+          <h3>Yeşilay</h3>
+          <p>Sağlıklı yaşam ve bağımlılık farkındalığı kapsamında saha etkinlikleri ile okul atölyelerinde çocuk ve gençlerle bir araya geliyorum.</p>
         </div>
         <div class="tags">
-          <span>TEGV</span>
-          <span>Yeşilay</span>
+          <span>Farkındalık</span>
+          <span>Saha</span>
         </div>
       </div>
     </section>
@@ -520,14 +524,14 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Tema Değiştirici
+    // Tema Değiştirici (Varsayılan: Toz Pembe)
     const themeBtns = document.querySelectorAll("[data-set-theme]");
-    const savedTheme = localStorage.getItem("bensel_theme") || "light";
+    const savedTheme = localStorage.getItem("bensel_theme_v2") || "rose";
 
     function applyTheme(theme) {
-      const valid = ["light", "rose", "dark"].includes(theme) ? theme : "light";
+      const valid = ["rose", "light", "dark"].includes(theme) ? theme : "rose";
       document.documentElement.setAttribute("data-theme", valid);
-      localStorage.setItem("bensel_theme", valid);
+      localStorage.setItem("bensel_theme_v2", valid);
       themeBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.setTheme === valid);
       });
