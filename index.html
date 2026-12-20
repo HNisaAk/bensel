@@ -92,7 +92,7 @@
     .hero h1 { font-family: Georgia, serif; font-size: clamp(1.75rem,4vw,2.25rem); font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
     .hero p { color: var(--muted); font-size: 1rem; }
 
-    /* Not Kartı + Gerçekçi 3B Disko Dünya Küresi */
+    /* Not Kartı + Estetik 3B Disko Dünya Küresi */
     .note-row { display: grid; grid-template-columns: 1fr 228px; gap: 14px; align-items: stretch; margin-bottom: 28px; }
     .note-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .note-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); display: flex; justify-content: space-between; }
@@ -102,37 +102,46 @@
 
     .globe-box {
       background:
-        radial-gradient(circle at 50% 26%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%),
+        radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
         var(--card);
       border: 1px solid var(--line); border-radius: 16px; padding: 12px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
       position: relative; overflow: hidden;
     }
-    .globe-stage { position: relative; width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; }
+    .globe-stage { position: relative; width: 132px; height: 136px; display: flex; align-items: center; justify-content: center; }
+    .disco-cap {
+      position: absolute; top: 2px; width: 28px; height: 14px; border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(90deg, #6e4e1e 0%, #f1d792 32%, #b68c3d 62%, #4a310e 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); z-index: 2; pointer-events: none;
+    }
+    .disco-cap::before {
+      content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+      width: 10px; height: 10px; border: 2px solid #e3c474; border-radius: 50%;
+    }
     .disco-canvas {
-      width: 116px; height: 116px; border-radius: 50%; cursor: grab; touch-action: none; display: block;
-      filter: drop-shadow(0 12px 22px rgba(34, 10, 18, 0.28)); transition: transform 0.18s ease;
+      width: 118px; height: 118px; margin-top: 10px; border-radius: 50%; cursor: grab; touch-action: none; display: block;
+      filter: drop-shadow(0 14px 22px rgba(46, 15, 25, 0.26)); transition: transform 0.2s ease;
     }
     .disco-canvas:active { cursor: grabbing; transform: scale(1.03); }
-    .sparkle-layer { position: absolute; inset: -14px; pointer-events: none; overflow: visible; }
+    .sparkle-layer { position: absolute; inset: -10px; pointer-events: none; }
     .spark-star {
-      position: absolute; width: 14px; height: 14px; opacity: 0;
-      transform: translate(-50%, -50%) scale(0.3) rotate(0deg); transition: opacity 0.2s ease;
+      position: absolute; width: 16px; height: 16px; opacity: 0;
+      transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
     }
     .spark-star::before, .spark-star::after {
       content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      background: #fff9fc; border-radius: 999px; box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+      background: linear-gradient(90deg, transparent, #fff8fb 48%, transparent); border-radius: 999px;
     }
     .spark-star::before { width: 100%; height: 2px; }
-    .spark-star::after  { width: 2px; height: 100%; }
-    .globe-stage.is-spinning .spark-star { animation: starTwinkle 0.9s ease-in-out infinite; }
-    .spark-star:nth-child(1) { left: 16%; top: 20%; animation-delay: 0s; }
-    .spark-star:nth-child(2) { left: 86%; top: 24%; width: 18px; height: 18px; animation-delay: 0.18s; }
-    .spark-star:nth-child(3) { left: 90%; top: 76%; width: 12px; height: 12px; animation-delay: 0.36s; }
-    .spark-star:nth-child(4) { left: 14%; top: 78%; width: 16px; height: 16px; animation-delay: 0.54s; }
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.45) rotate(0deg); }
-      50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.18) rotate(45deg); }
+    .spark-star::after  { width: 2px; height: 100%; transform: translate(-50%, -50%) rotate(90deg); }
+    .globe-stage.is-spinning .spark-star { animation: softFlare 1.15s ease-in-out infinite; }
+    .spark-star:nth-child(1) { left: 16%; top: 24%; animation-delay: 0s; }
+    .spark-star:nth-child(2) { left: 86%; top: 22%; width: 20px; height: 20px; animation-delay: 0.22s; }
+    .spark-star:nth-child(3) { left: 89%; top: 74%; width: 14px; height: 14px; animation-delay: 0.44s; }
+    .spark-star:nth-child(4) { left: 15%; top: 78%; width: 18px; height: 18px; animation-delay: 0.66s; }
+    @keyframes softFlare {
+      0%, 100% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.45) rotate(0deg); }
+      50%      { opacity: 0.95; transform: translate(-50%, -50%) scale(1.22) rotate(45deg); }
     }
     .city-teaser {
       width: 100%; min-height: 52px; padding: 7px 10px; border-radius: 12px;
@@ -367,13 +376,14 @@
 
       <div class="globe-box">
         <div id="globe-stage" class="globe-stage">
+          <div class="disco-cap" aria-hidden="true"></div>
           <div class="sparkle-layer" aria-hidden="true">
             <i class="spark-star"></i>
             <i class="spark-star"></i>
             <i class="spark-star"></i>
             <i class="spark-star"></i>
           </div>
-          <canvas id="disco-canvas" class="disco-canvas" width="232" height="232" aria-label="Gerçekçi disko dünya küresi"></canvas>
+          <canvas id="disco-canvas" class="disco-canvas" width="236" height="236" aria-label="Estetik disko dünya küresi"></canvas>
         </div>
         <div id="city-result" class="city-teaser">
           <strong>Hangi şehrin defterine düşeceksin?</strong>
@@ -537,7 +547,7 @@
     themeBtns.forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
     applyTheme(localStorage.getItem("bensel_theme_v2") || "rose");
 
-    // Gerçekçi 3B Disko Dünya Küresi (Canvas) + Şehir Keşfi
+    // Estetik 3B Disko Dünya Küresi (Canvas) + Şehir Keşfi
     const CITIES = [
       { name: "İskenderun · Hatay", note: "Turunç kokusu, rüzgâr ve eve dönüş." },
       { name: "İstanbul · Boğaz", note: "Vapur ışıkları ve gece yarısı notları." },
@@ -556,7 +566,8 @@
     const globeAlert = document.getElementById("globe-alert");
     const missingAssets = new Set();
 
-    let spinPhase = 0, spinVel = 0.014, gDragging = false, gLastX = 0, gPicked = false;
+    let spinPhase = 0, spinVel = 0.012, gDragging = false, gLastX = 0, gPicked = false;
+    let particles = [];
 
     function showAssetAlert(name) {
       missingAssets.add(name);
@@ -564,87 +575,158 @@
       globeAlert.classList.add("show");
     }
 
+    function spawnBurst(cx, cy, r) {
+      const palette = ["#fff9fc", "#f6c6d4", "#f3dfb0", "#e9d8ff"];
+      for (let i = 0; i < 14; i++) {
+        const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.35;
+        const spd = 1.1 + Math.random() * 2.2;
+        particles.push({
+          x: cx + Math.cos(ang) * r * 0.75,
+          y: cy + Math.sin(ang) * r * 0.75,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1,
+          size: 2 + Math.random() * 3,
+          color: palette[i % palette.length]
+        });
+      }
+    }
+
+    function drawFacet(x, y, w, h, tilt, fill, alpha) {
+      dctx.save();
+      dctx.translate(x, y);
+      dctx.rotate(tilt);
+      dctx.globalAlpha = alpha;
+      dctx.fillStyle = fill;
+      const rad = Math.min(w, h) * 0.22;
+      dctx.beginPath();
+      dctx.moveTo(-w / 2 + rad, -h / 2);
+      dctx.lineTo(w / 2 - rad, -h / 2);
+      dctx.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + rad);
+      dctx.lineTo(w / 2, h / 2 - rad);
+      dctx.quadraticCurveTo(w / 2, h / 2, w / 2 - rad, h / 2);
+      dctx.lineTo(-w / 2 + rad, h / 2);
+      dctx.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - rad);
+      dctx.lineTo(-w / 2, -h / 2 + rad);
+      dctx.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + rad, -h / 2);
+      dctx.closePath();
+      dctx.fill();
+      dctx.restore();
+    }
+
     function drawDiscoBall(timeMs) {
-      const w = discoCanvas.width, h = discoCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.44;
+      const w = discoCanvas.width, h = discoCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.41;
       dctx.clearRect(0, 0, w, h);
 
-      const halo = dctx.createRadialGradient(cx, cy, r * 0.72, cx, cy, r * 1.24);
-      halo.addColorStop(0, "rgba(255, 226, 235, 0.24)");
-      halo.addColorStop(1, "rgba(255, 226, 235, 0)");
+      const halo = dctx.createRadialGradient(cx, cy, r * 0.65, cx, cy, r * 1.24);
+      halo.addColorStop(0, "rgba(244, 184, 202, 0.28)");
+      halo.addColorStop(0.6, "rgba(232, 198, 146, 0.10)");
+      halo.addColorStop(1, "rgba(244, 184, 202, 0)");
       dctx.fillStyle = halo;
       dctx.beginPath(); dctx.arc(cx, cy, r * 1.24, 0, Math.PI * 2); dctx.fill();
 
       dctx.save();
       dctx.beginPath(); dctx.arc(cx, cy, r, 0, Math.PI * 2); dctx.clip();
 
-      const baseGrad = dctx.createRadialGradient(cx - r * 0.35, cy - r * 0.38, r * 0.08, cx, cy, r * 1.05);
-      baseGrad.addColorStop(0, "#fff7fa"); baseGrad.addColorStop(0.32, "#c8788d"); baseGrad.addColorStop(0.75, "#5c2535"); baseGrad.addColorStop(1, "#240d14");
-      dctx.fillStyle = baseGrad;
+      const bodyGrad = dctx.createRadialGradient(cx - r * 0.36, cy - r * 0.38, r * 0.05, cx, cy, r * 1.08);
+      bodyGrad.addColorStop(0, "#fff5f8"); bodyGrad.addColorStop(0.32, "#c6778d"); bodyGrad.addColorStop(0.76, "#5a2738"); bodyGrad.addColorStop(1, "#260f18");
+      dctx.fillStyle = bodyGrad;
       dctx.fillRect(0, 0, w, h);
 
-      const rows = 13;
+      const rows = 15;
       for (let row = 0; row < rows; row++) {
         const v = (row + 0.5) / rows;
         const lat = (v - 0.5) * Math.PI;
-        const y = cy + Math.sin(lat) * r;
-        const rowRadius = Math.cos(lat) * r;
-        const tileH = Math.max(4, (Math.PI * r / rows) * 0.84);
-        const cols = Math.max(6, Math.round((rowRadius / r) * 20));
+        const sinLat = Math.sin(lat);
+        const cosLat = Math.cos(lat);
+        const y = cy + sinLat * r;
+        const rowRadius = cosLat * r;
+        const tileH = Math.max(3.5, (Math.PI * r / rows) * 0.76);
+        const cols = Math.max(7, Math.round((rowRadius / r) * 22));
 
         for (let col = 0; col < cols; col++) {
           const lon = (col / cols) * Math.PI * 2 + spinPhase + (row % 2) * (Math.PI / cols);
-          const x3d = Math.cos(lat) * Math.cos(lon);
-          const z3d = Math.cos(lat) * Math.sin(lon);
-          if (z3d < -0.15) continue;
+          const x3d = cosLat * Math.cos(lon);
+          const z3d = cosLat * Math.sin(lon);
+          if (z3d < -0.05) continue;
 
           const x = cx + x3d * r;
-          const tileW = Math.max(3, (rowRadius * Math.PI * 2 / cols) * 0.82);
-          const lightDot = Math.max(0, x3d * -0.58 + Math.sin(lat) * -0.55 + z3d * 0.62);
-          const shimmer = 0.5 + 0.5 * Math.sin(timeMs * 0.005 + row * 1.7 + col * 2.3);
-          const spec = Math.pow(lightDot, 2.2) * (0.65 + 0.35 * shimmer);
+          const tileW = Math.max(2.6, (rowRadius * Math.PI * 2 / cols) * 0.74);
+          const tilt = x3d * sinLat * 0.48;
+          const light = Math.max(0, x3d * -0.58 + sinLat * -0.52 + z3d * 0.65);
+          const twinkle = 0.55 + 0.45 * Math.sin(timeMs * 0.006 + row * 1.8 + col * 2.4);
+          const spec = Math.pow(light, 2.5) * twinkle;
 
-          const shade = Math.round(70 + spec * 185);
-          dctx.fillStyle = `rgba(${Math.min(255, shade + 14)}, ${Math.min(255, Math.round(shade * 0.88))}, ${Math.min(255, Math.round(shade * 0.93))}, ${0.42 + z3d * 0.52})`;
-          dctx.fillRect(x - tileW / 2, y - tileH / 2, tileW, tileH);
+          const mode = (row * 3 + col * 5) % 4;
+          const color =
+            mode === 0 ? "#fff9fc" :
+            mode === 1 ? "#f8dce5" :
+            mode === 2 ? "#f6e6c2" : "#ece4ff";
 
-          if (spec > 0.52) {
-            dctx.fillStyle = `rgba(255, 255, 255, ${(spec - 0.35) * 0.9})`;
-            dctx.fillRect(x - tileW * 0.24, y - tileH * 0.24, tileW * 0.48, tileH * 0.48);
+          const alpha = Math.min(0.96, 0.24 + z3d * 0.42 + spec * 0.55);
+          drawFacet(x, y, tileW, tileH, tilt, color, alpha);
+
+          if (spec > 0.48) {
+            drawFacet(x - tileW * 0.14, y - tileH * 0.14, tileW * 0.45, tileH * 0.45, tilt, "#ffffff", (spec - 0.35) * 0.85);
           }
         }
       }
 
-      const gloss = dctx.createRadialGradient(cx - r * 0.34, cy - r * 0.36, 2, cx - r * 0.34, cy - r * 0.36, r * 0.55);
-      gloss.addColorStop(0, "rgba(255, 255, 255, 0.55)"); gloss.addColorStop(0.5, "rgba(255, 255, 255, 0.12)"); gloss.addColorStop(1, "rgba(255, 255, 255, 0)");
-      dctx.fillStyle = gloss;
-      dctx.beginPath(); dctx.arc(cx - r * 0.25, cy - r * 0.25, r * 0.65, 0, Math.PI * 2); dctx.fill();
+      const sheen = dctx.createLinearGradient(cx - r, cy - r, cx + r * 0.5, cy + r * 0.5);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0.42)"); sheen.addColorStop(0.35, "rgba(255, 255, 255, 0.08)"); sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+      dctx.fillStyle = sheen;
+      dctx.beginPath(); dctx.ellipse(cx - r * 0.24, cy - r * 0.26, r * 0.56, r * 0.28, -0.55, 0, Math.PI * 2); dctx.fill();
       dctx.restore();
 
-      const intensity = Math.min(1, Math.abs(spinVel) * 14);
-      if (intensity > 0.12) {
+      const speedGlow = Math.min(1, Math.abs(spinVel) * 12);
+      if (speedGlow > 0.12) {
         dctx.save();
-        dctx.strokeStyle = `rgba(255, 248, 252, ${intensity * 0.42})`;
-        dctx.lineWidth = 2;
-        for (let i = 0; i < 4; i++) {
-          const ang = timeMs * 0.002 + i * (Math.PI / 2);
+        for (let i = 0; i < 6; i++) {
+          const ang = timeMs * 0.0018 + i * (Math.PI / 3);
+          const beam = dctx.createLinearGradient(
+            cx + Math.cos(ang) * r * 0.85,
+            cy + Math.sin(ang) * r * 0.85,
+            cx + Math.cos(ang) * r * 1.24,
+            cy + Math.sin(ang) * r * 1.24
+          );
+          beam.addColorStop(0, `rgba(255, 245, 250, ${speedGlow * 0.48})`);
+          beam.addColorStop(1, "rgba(255, 245, 250, 0)");
+          dctx.strokeStyle = beam;
+          dctx.lineWidth = 3;
           dctx.beginPath();
-          dctx.moveTo(cx + Math.cos(ang) * r * 0.7, cy + Math.sin(ang) * r * 0.7);
-          dctx.lineTo(cx + Math.cos(ang) * r * 1.18, cy + Math.sin(ang) * r * 1.18);
+          dctx.moveTo(cx + Math.cos(ang) * r * 0.85, cy + Math.sin(ang) * r * 0.85);
+          dctx.lineTo(cx + Math.cos(ang) * r * 1.24, cy + Math.sin(ang) * r * 1.24);
           dctx.stroke();
         }
         dctx.restore();
       }
 
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.032;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        dctx.save();
+        dctx.globalAlpha = Math.max(0, p.life);
+        dctx.fillStyle = p.color;
+        dctx.beginPath();
+        dctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+        dctx.fill();
+        dctx.restore();
+      }
+
       if (!gDragging) {
         spinPhase += spinVel;
-        spinVel *= 0.988;
-        if (Math.abs(spinVel) < 0.012) {
-          spinVel = 0.012;
+        spinVel *= 0.986;
+        if (Math.abs(spinVel) < 0.011) {
+          spinVel = 0.011;
           globeStage.classList.remove("is-spinning");
           if (!gPicked) {
             gPicked = true;
             const pick = CITIES[Math.floor(Math.random() * CITIES.length)];
             cityResult.innerHTML = `<strong>${pick.name}</strong><span>${pick.note}</span>`;
+            spawnBurst(cx, cy, r);
           }
         }
       }
@@ -653,9 +735,9 @@
     }
 
     discoCanvas.addEventListener("pointerdown", (e) => { gDragging = true; gLastX = e.clientX; gPicked = false; globeStage.classList.add("is-spinning"); discoCanvas.setPointerCapture(e.pointerId); });
-    window.addEventListener("pointermove", (e) => { if (!gDragging) return; const dx = e.clientX - gLastX; gLastX = e.clientX; spinPhase += dx * 0.025; spinVel = Math.max(-0.26, Math.min(0.26, dx * 0.022)); });
+    window.addEventListener("pointermove", (e) => { if (!gDragging) return; const dx = e.clientX - gLastX; gLastX = e.clientX; spinPhase += dx * 0.024; spinVel = Math.max(-0.26, Math.min(0.26, dx * 0.022)); });
     window.addEventListener("pointerup", () => { if (!gDragging) return; gDragging = false; if (Math.abs(spinVel) < 0.05) spinVel = 0.12; });
-    discoCanvas.addEventListener("click", () => { gPicked = false; spinVel = 0.18; globeStage.classList.add("is-spinning"); });
+    discoCanvas.addEventListener("click", () => { gPicked = false; spinVel = 0.18; globeStage.classList.add("is-spinning"); spawnBurst(discoCanvas.width / 2, discoCanvas.height / 2, discoCanvas.width * 0.41); });
     requestAnimationFrame(drawDiscoBall);
 
     // İçerik
