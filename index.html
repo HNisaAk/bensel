@@ -29,7 +29,13 @@
     }
     body.cover-locked { overflow: hidden; }
 
-    /* Açılış Kapağı & Mühür */
+    /* Kaydırma İlerleme Çubuğu */
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    /* Açılış Defter Kapağı & Orijinal Mühür Sahnesi */
     .cover-overlay {
       position: fixed; inset: 0; z-index: 999; background-color: #f9eaee;
       background-image:
@@ -37,27 +43,31 @@
         radial-gradient(#e1b7c2 1px, transparent 1px);
       background-size: 100% 100%, 20px 20px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; text-align: center; user-select: none;
+      padding: 24px; text-align: center; user-select: none; -webkit-user-select: none;
       transition: transform 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.7s ease;
     }
     .cover-overlay::before { content: ""; position: absolute; inset: 16px; border: 1px dashed rgba(158,88,103,0.32); border-radius: 22px; pointer-events: none; }
     .cover-overlay.is-opening { transform: translateY(-104%); opacity: 0; pointer-events: none; }
     .cover-kicker { font-size: 0.74rem; letter-spacing: 2.4px; text-transform: uppercase; color: #8c5a65; margin-bottom: 6px; font-weight: 600; }
-    .cover-title { font-family: Georgia, serif; font-size: clamp(2rem,5vw,2.7rem); font-weight: 700; color: #3d262b; margin-bottom: 10px; }
+    .cover-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem,5vw,2.7rem); font-weight: 700; color: #3d262b; letter-spacing: -0.6px; margin-bottom: 10px; }
+
     .seal-stage { position: relative; width: 280px; height: 315px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10px; }
-    .pull-track { position: absolute; top: 146px; left: 50%; transform: translateX(-50%); width: 2px; height: 64px; background: repeating-linear-gradient(to bottom, rgba(148,74,90,0.36) 0 4px, transparent 4px 9px); }
+    .pull-track { position: absolute; top: 146px; left: 50%; transform: translateX(-50%); width: 2px; height: 64px; background: repeating-linear-gradient(to bottom, rgba(148,74,90,0.36) 0 4px, transparent 4px 9px); pointer-events: none; transition: opacity 0.25s ease; }
     .seal-stage.is-stamped .pull-track { opacity: 0; }
-    .stamper-handle { position: absolute; top: 2px; left: 50%; width: 118px; height: 158px; margin-left: -59px; z-index: 6; cursor: grab; touch-action: none; background: none; border: none; filter: drop-shadow(0 14px 18px rgba(56,30,36,0.26)); }
+    .stamper-handle { position: absolute; top: 2px; left: 50%; width: 118px; height: 158px; margin-left: -59px; z-index: 6; cursor: grab; touch-action: none; background: none; border: none; padding: 0; filter: drop-shadow(0 14px 18px rgba(56,30,36,0.26)); will-change: transform; }
+    .stamper-handle:active { cursor: grabbing; }
     .stamper-handle.is-returning { transition: transform 0.38s cubic-bezier(0.34,1.56,0.64,1); }
-    .stamper-handle.is-pressing { transition: transform 0.15s ease-out; }
-    .stamper-handle.is-lifting { transition: transform 0.48s ease, opacity 0.42s ease; opacity: 0; pointer-events: none; }
+    .stamper-handle.is-pressing { transition: transform 0.15s cubic-bezier(0.2,0.9,0.3,1); }
+    .stamper-handle.is-lifting { transition: transform 0.48s cubic-bezier(0.22,1,0.36,1), opacity 0.42s ease; opacity: 0; pointer-events: none; }
     .wax-target { position: relative; width: 176px; height: 156px; display: flex; align-items: center; justify-content: center; }
-    .stamper-shadow { position: absolute; bottom: 22px; width: 96px; height: 28px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(48,16,24,0.48) 0%, transparent 72%); transform: scale(1.22); opacity: 0.22; }
-    .poured-wax { width: 154px; height: 132px; transition: transform 0.24s ease, opacity 0.2s ease; }
+    .stamper-shadow { position: absolute; bottom: 22px; width: 96px; height: 28px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(48,16,24,0.48) 0%, transparent 72%); transform: scale(1.22); opacity: 0.22; pointer-events: none; z-index: 4; transition: opacity 0.15s ease; }
+    .seal-stage.is-stamped .stamper-shadow { opacity: 0; }
+    .poured-wax { width: 154px; height: 132px; transition: transform 0.24s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease; filter: drop-shadow(0 6px 10px rgba(84,28,42,0.24)); }
     .seal-stage.is-stamped .poured-wax { transform: scale(1.16); opacity: 0; position: absolute; }
-    .stamped-seal { width: 164px; height: 164px; opacity: 0; transform: scale(0.88); transition: transform 0.34s ease, opacity 0.2s ease; }
+    .stamped-seal { width: 164px; height: 164px; opacity: 0; transform: scale(0.88); pointer-events: none; filter: drop-shadow(0 10px 16px rgba(72,22,34,0.32)) drop-shadow(0 2px 4px rgba(46,12,20,0.26)); transition: transform 0.34s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease; }
     .seal-stage.is-stamped .stamped-seal { opacity: 1; transform: scale(1); }
-    .cover-hint { margin-top: 6px; font-size: 0.85rem; color: #825e66; font-weight: 500; }
+    .cover-hint { margin-top: 6px; font-size: 0.85rem; color: #825e66; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; animation: pulseHint 2.2s ease-in-out infinite; }
+    @keyframes pulseHint { 0%, 100% { opacity: 0.68; transform: translateY(0); } 50% { opacity: 1; transform: translateY(2px); } }
 
     .notebook { max-width: 780px; margin: 0 auto; }
 
@@ -82,8 +92,8 @@
     .hero h1 { font-family: Georgia, serif; font-size: clamp(1.75rem,4vw,2.25rem); font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
     .hero p { color: var(--muted); font-size: 1rem; }
 
-    /* Küçültülmüş Not + 3B Dünya Disko Topu */
-    .note-row { display: grid; grid-template-columns: 1fr 196px; gap: 14px; align-items: stretch; margin-bottom: 28px; }
+    /* Not Kartı + İnteraktif Şehir Çıkaran Küre */
+    .note-row { display: grid; grid-template-columns: 1fr 228px; gap: 14px; align-items: stretch; margin-bottom: 28px; }
     .note-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .note-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); display: flex; justify-content: space-between; }
     .note-text { font-family: Georgia, serif; font-size: 0.98rem; line-height: 1.48; }
@@ -91,22 +101,22 @@
     .note-tag { font-size: 0.75rem; background: var(--tag-bg); color: var(--muted); padding: 3px 9px; border-radius: 6px; }
 
     .globe-box {
-      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), var(--card);
+      background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%), var(--card);
       border: 1px solid var(--line); border-radius: 16px; padding: 12px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
     }
-    .globe-stage { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+    .globe-stage { position: relative; width: 108px; height: 108px; display: flex; align-items: center; justify-content: center; }
     .globe-rays {
-      position: absolute; inset: -6px; border-radius: 50%;
-      background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 34%, transparent) 0deg 6deg, transparent 6deg 24deg);
+      position: absolute; inset: -8px; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 38%, transparent) 0deg 6deg, transparent 6deg 24deg);
       -webkit-mask: radial-gradient(circle, transparent 48%, #000 62%, transparent 100%);
       mask: radial-gradient(circle, transparent 48%, #000 62%, transparent 100%);
-      opacity: 0; transform: scale(0.85) rotate(0deg); transition: opacity 0.25s ease, transform 0.4s ease; pointer-events: none;
+      opacity: 0; transform: scale(0.86) rotate(0deg); transition: opacity 0.25s ease, transform 0.45s ease; pointer-events: none;
     }
-    .globe-stage.is-lit .globe-rays { opacity: 1; transform: scale(1.12) rotate(38deg); }
+    .globe-stage.is-lit .globe-rays { opacity: 1; transform: scale(1.16) rotate(48deg); }
     .disco-globe {
-      width: 96px; height: 96px; border-radius: 50%; cursor: grab; touch-action: none; border: none; background: none; padding: 0; position: relative;
-      box-shadow: inset -12px -14px 20px rgba(0,0,0,0.42), inset 8px 8px 14px rgba(255,255,255,0.45), 0 10px 24px rgba(0,0,0,0.16);
+      width: 92px; height: 92px; border-radius: 50%; cursor: grab; touch-action: none; border: none; background: none; padding: 0;
+      box-shadow: inset -12px -14px 20px rgba(0,0,0,0.4), inset 8px 8px 14px rgba(255,255,255,0.45), 0 10px 24px rgba(0,0,0,0.16);
       transition: box-shadow 0.25s ease;
     }
     .disco-globe:active { cursor: grabbing; }
@@ -114,23 +124,44 @@
       box-shadow: inset -10px -12px 18px rgba(0,0,0,0.28), inset 8px 8px 18px rgba(255,255,255,0.75), 0 0 28px color-mix(in srgb, var(--accent) 70%, transparent);
     }
     .globe-hint { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
-    .globe-alert { font-size: 0.7rem; color: #9e2a42; background: #fde8ed; border: 1px solid #f3b8c5; border-radius: 8px; padding: 3px 7px; display: none; }
+    .city-result {
+      font-size: 0.76rem; line-height: 1.35; padding: 6px 9px; border-radius: 10px;
+      background: var(--bg); border: 1px dashed var(--line); color: var(--text); width: 100%; min-height: 44px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .city-result strong { font-size: 0.8rem; color: var(--accent); }
+    .globe-alert { font-size: 0.68rem; color: #9e2a42; background: #fde8ed; border: 1px solid #f3b8c5; border-radius: 8px; padding: 3px 7px; display: none; width: 100%; }
     .globe-alert.show { display: block; }
 
     /* Bölümler & Kartlar */
     .section-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 30px 0 12px; scroll-margin-top: 84px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
-    .item-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; text-align: left; width: 100%; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .item-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+      text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: left; width: 100%; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-3px); border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
     .item-card.edu-link { flex-direction: row; align-items: center; gap: 14px; }
     button.item-card.vol-card { cursor: pointer; border-left: 4px solid var(--accent); }
-    a.item-card:hover, button.item-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .item-meta { font-size: 0.77rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
     .item-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
     .item-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
     .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .tags span { font-size: 0.75rem; background: var(--tag-bg); color: var(--muted); padding: 3px 9px; border-radius: 999px; }
-    .edge-link, .visit-chip { font-size: 0.78rem; font-weight: 700; color: var(--accent); background: var(--tag-bg); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .edge-link, .visit-chip {
+      font-size: 0.78rem; font-weight: 700; color: var(--accent); background: var(--tag-bg);
+      border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .item-card:hover .edge-link, .item-card:hover .visit-chip {
+      transform: translateX(2px); border-color: var(--accent);
+    }
+    .visit-chip:hover { background: var(--accent); color: var(--accent-text); }
     .edu-side-btn { flex-shrink: 0; text-decoration: none; }
 
     /* Misafir Defteri + İletişim */
@@ -156,7 +187,7 @@
     .contact-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
     .contact-actions { display: flex; flex-direction: column; gap: 10px; }
     .contact-link { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-    .contact-link:hover { border-color: var(--accent); }
+    .contact-link:hover { border-color: var(--accent); transform: translateX(2px); }
 
     .btn { background: var(--accent); color: var(--accent-text); border: none; padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; }
     .btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
@@ -179,6 +210,8 @@
   </style>
 </head>
 <body class="cover-locked">
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+
   <!-- SVG Filtreleri -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
@@ -195,30 +228,94 @@
     </defs>
   </svg>
 
-  <!-- Mühür Kapağı -->
+  <!-- Orijinal Detaylı Mühür Kapağı -->
   <div id="cover-overlay" class="cover-overlay" role="dialog" aria-label="Defter kapağı">
     <div class="cover-kicker">Dijital Defter</div>
     <div class="cover-title">bensel.</div>
+
     <div id="seal-stage" class="seal-stage">
-      <div class="pull-track"></div>
-      <button id="stamper-handle" class="stamper-handle" type="button" aria-label="Mührü aşağı çek">
-        <svg viewBox="0 0 120 162" width="118" height="158">
+      <div class="pull-track" aria-hidden="true"></div>
+      <button id="stamper-handle" class="stamper-handle" type="button" aria-label="Mührü aşağı çekerek defteri aç">
+        <svg viewBox="0 0 120 162" width="118" height="158" aria-hidden="true">
           <defs>
-            <linearGradient id="walnutGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3a1c17"/><stop offset="28%" stop-color="#784035"/><stop offset="52%" stop-color="#5c2e25"/><stop offset="100%" stop-color="#26100d"/></linearGradient>
-            <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c5922"/><stop offset="25%" stop-color="#e5c67b"/><stop offset="50%" stop-color="#be9544"/><stop offset="100%" stop-color="#543910"/></linearGradient>
+            <linearGradient id="walnutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3a1c17"/><stop offset="28%" stop-color="#784035"/><stop offset="52%" stop-color="#5c2e25"/><stop offset="82%" stop-color="#3b1b16"/><stop offset="100%" stop-color="#26100d"/>
+            </linearGradient>
+            <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7c5922"/><stop offset="25%" stop-color="#e5c67b"/><stop offset="48%" stop-color="#be9544"/><stop offset="78%" stop-color="#7b5820"/><stop offset="100%" stop-color="#543910"/>
+            </linearGradient>
+            <linearGradient id="brassFace" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6f4e1a"/><stop offset="100%" stop-color="#3d2809"/>
+            </linearGradient>
           </defs>
-          <g filter="url(#wood-texture)"><path d="M60,8 C76,8 86,18 85,33 C84,45 73,51 71,61 L49,61 C47,51 36,45 35,33 C34,18 44,8 60,8 Z" fill="url(#walnutGrad)"/></g>
+          <g filter="url(#wood-texture)">
+            <path d="M60,8 C76,8 86,18 85,33 C84,45 73,51 71,61 C70,66 74,69 74,73 C74,77 70,79 70,84 C70,92 75,100 77,108 L43,108 C45,100 50,92 50,84 C50,79 46,77 46,73 C46,69 50,66 49,61 C47,51 36,45 35,33 C34,18 44,8 60,8 Z" fill="url(#walnutGrad)"/>
+            <path d="M47,63 Q60,66 73,63" fill="none" stroke="rgba(20,7,5,0.45)" stroke-width="2"/>
+            <path d="M47,76 Q60,79 73,76" fill="none" stroke="rgba(20,7,5,0.45)" stroke-width="2"/>
+            <ellipse cx="51" cy="23" rx="6" ry="11" fill="rgba(255,232,224,0.14)" transform="rotate(-12 51 23)"/>
+          </g>
           <rect x="40" y="107" width="40" height="6" rx="2.5" fill="url(#brassMetal)"/>
+          <rect x="42" y="113" width="36" height="5" rx="1.5" fill="url(#brassMetal)"/>
           <path d="M42,118 L78,118 L92,132 L92,143 C92,149 78,153 60,153 C42,153 28,149 28,143 L28,132 Z" fill="url(#brassMetal)"/>
+          <ellipse cx="60" cy="143" rx="32" ry="7.5" fill="url(#brassFace)"/>
+          <ellipse cx="60" cy="142" rx="30" ry="6" fill="none" stroke="rgba(255,242,204,0.4)" stroke-width="1"/>
         </svg>
       </button>
+
       <div class="wax-target">
-        <div id="stamper-shadow" class="stamper-shadow"></div>
-        <svg id="poured-wax" class="poured-wax" viewBox="0 0 220 180"><g filter="url(#wax-grain)"><path d="M110,32 C156,30 196,63 192,99 C188,137 134,153 84,149 C39,145 21,100 35,63 C47,38 87,34 110,32 Z" fill="#943c50"/></g></svg>
-        <svg id="stamped-seal" class="stamped-seal" viewBox="0 0 200 200"><g filter="url(#wax-grain)"><circle cx="100" cy="100" r="78" fill="#8f394c"/><circle cx="100" cy="100" r="61" fill="#7d2e40" stroke="#f3d4dc" stroke-width="2"/><text x="72" y="113" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#f3d4dc">N.</text></g></svg>
+        <div id="stamper-shadow" class="stamper-shadow" aria-hidden="true"></div>
+        <svg id="poured-wax" class="poured-wax" viewBox="0 0 220 180" aria-hidden="true">
+          <defs>
+            <radialGradient id="pouredGrad" cx="44%" cy="42%" r="60%">
+              <stop offset="0%" stop-color="#b95d72"/><stop offset="60%" stop-color="#943c50"/><stop offset="92%" stop-color="#6e2436"/><stop offset="100%" stop-color="#571928"/>
+            </radialGradient>
+          </defs>
+          <g filter="url(#wax-grain)">
+            <path d="M110,32 C134,30 156,37 172,50 C188,63 196,81 192,99 C188,117 174,132 154,141 C134,150 108,153 84,149 C60,145 39,134 30,117 C21,100 23,79 35,63 C47,47 67,38 87,34 C95,32 103,32 110,32 Z" fill="url(#pouredGrad)"/>
+            <path d="M58,68 C78,52 114,48 144,58" fill="none" stroke="rgba(255,234,240,0.22)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M46,104 C68,128 118,136 156,120" fill="none" stroke="rgba(48,12,21,0.32)" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <svg id="stamped-seal" class="stamped-seal" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="waxBodyGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#b5596e"/><stop offset="54%" stop-color="#8f394c"/><stop offset="88%" stop-color="#6d2334"/><stop offset="100%" stop-color="#521624"/>
+            </radialGradient>
+            <radialGradient id="waxBasinGrad" cx="62%" cy="64%" r="70%">
+              <stop offset="0%" stop-color="#9e4559"/><stop offset="68%" stop-color="#7d2e40"/><stop offset="100%" stop-color="#5c1c2b"/>
+            </radialGradient>
+            <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,232,238,0.44)"/><stop offset="50%" stop-color="rgba(255,232,238,0.04)"/><stop offset="100%" stop-color="rgba(42,9,17,0.56)"/>
+            </linearGradient>
+          </defs>
+          <g filter="url(#wax-grain)">
+            <path d="M100,10 C118,9 133,18 149,23 C165,28 179,40 185,57 C191,74 187,91 188,108 C189,125 183,143 171,157 C159,171 141,177 124,184 C107,191 89,191 72,185 C55,179 38,170 27,156 C16,142 13,123 11,105 C9,87 12,69 20,53 C28,37 42,25 58,19 C74,13 86,11 100,10 Z" fill="url(#waxBodyGrad)"/>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="url(#rimHighlight)" stroke-width="11"/>
+            <circle cx="100" cy="100" r="61" fill="url(#waxBasinGrad)" stroke="rgba(44,10,18,0.52)" stroke-width="2.2"/>
+            <circle cx="100" cy="100" r="55.5" fill="none" stroke="rgba(255,228,235,0.2)" stroke-width="1" stroke-dasharray="2.5 2"/>
+            <g transform="translate(0, 1.6)" fill="rgba(42,9,17,0.56)">
+              <path d="M68,81 L71.2,91.2 L81.5,94.5 L71.2,97.8 L68,108 L64.8,97.8 L54.5,94.5 L64.8,91.2 Z"/>
+              <text x="86" y="111" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700">N.</text>
+            </g>
+            <g transform="translate(0, -1)" fill="rgba(255,230,236,0.38)">
+              <path d="M68,81 L71.2,91.2 L81.5,94.5 L71.2,97.8 L68,108 L64.8,97.8 L54.5,94.5 L64.8,91.2 Z"/>
+              <text x="86" y="111" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700">N.</text>
+            </g>
+            <g fill="#f3d4dc">
+              <path d="M68,81 L71.2,91.2 L81.5,94.5 L71.2,97.8 L68,108 L64.8,97.8 L54.5,94.5 L64.8,91.2 Z"/>
+              <text x="86" y="111" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700">N.</text>
+            </g>
+            <path d="M44,34 C62,21 86,16 112,18" fill="none" stroke="rgba(255,240,245,0.28)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
       </div>
     </div>
-    <p id="cover-hint" class="cover-hint">Damgayı aşağı çekip mührü bas</p>
+
+    <p id="cover-hint" class="cover-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      <span>Damgayı aşağı çekip mührü bas</span>
+    </p>
   </div>
 
   <div class="notebook" id="top">
@@ -265,8 +362,8 @@
       <div class="globe-box">
         <div id="globe-stage" class="globe-stage">
           <div class="globe-rays" aria-hidden="true"></div>
-          <button id="disco-globe" class="disco-globe" type="button" aria-label="Döndürülebilir 3B dünya disko topu">
-            <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+          <button id="disco-globe" class="disco-globe" type="button" aria-label="Hızlı çevir, rastgele şehir keşfet">
+            <svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true">
               <defs>
                 <radialGradient id="globeSphere" cx="32%" cy="28%" r="72%">
                   <stop offset="0%" stop-color="#fff8fb"/><stop offset="28%" stop-color="#d8859a"/><stop offset="68%" stop-color="#7c3648"/><stop offset="100%" stop-color="#33151d"/>
@@ -275,11 +372,9 @@
               </defs>
               <circle cx="50" cy="50" r="46" fill="url(#globeSphere)"/>
               <g id="globe-spin" clip-path="url(#globeClip)">
-                <!-- Dünya kıta siluetleri -->
                 <path d="M18,34 Q30,24 44,32 Q39,46 27,48 Z" fill="rgba(255,235,242,0.34)"/>
                 <path d="M56,28 Q74,23 84,36 Q74,52 60,46 Z" fill="rgba(255,235,242,0.30)"/>
                 <path d="M58,56 Q72,54 76,70 Q64,80 55,68 Z" fill="rgba(255,235,242,0.28)"/>
-                <!-- Disko ayna şeritleri -->
                 <g fill="rgba(255,255,255,0.72)">
                   <rect x="24" y="18" width="6" height="4" rx="1"/><rect x="36" y="14" width="7" height="4" rx="1"/><rect x="52" y="13" width="6" height="4" rx="1"/><rect x="67" y="18" width="6" height="4" rx="1"/>
                   <rect x="16" y="34" width="6" height="4" rx="1"/><rect x="32" y="38" width="7" height="4" rx="1"/><rect x="48" y="36" width="6" height="4" rx="1"/><rect x="66" y="38" width="7" height="4" rx="1"/><rect x="80" y="42" width="6" height="4" rx="1"/>
@@ -294,7 +389,8 @@
             </svg>
           </button>
         </div>
-        <span class="globe-hint" data-i18n="globeHint">Kenarına dokun / çevir</span>
+        <span class="globe-hint" data-i18n="globeHint">Hızlı çevir · şehir keşfet</span>
+        <div id="city-result" class="city-result"><strong>Küre hazır</strong><span>Çevirince rastgele bir şehir çıkar</span></div>
         <div id="globe-alert" class="globe-alert"></div>
       </div>
     </section>
@@ -408,20 +504,39 @@
       appId: "1:1083910766177:web:d05b8442303d1512d3b420"
     }));
 
-    // Mühür açılışı
+    // Kaydırma ilerleme çubuğu
+    const readProgress = document.getElementById("read-progress");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      readProgress.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : "0%";
+    }, { passive: true });
+
+    // Orijinal Mühür açılışı
     const coverOverlay = document.getElementById("cover-overlay"), sealStage = document.getElementById("seal-stage"), stamperHandle = document.getElementById("stamper-handle"), stamperShadow = document.getElementById("stamper-shadow"), coverHint = document.getElementById("cover-hint");
+    const MAX_PULL = 86, STAMP_THRESHOLD = 66;
     let isDragging = false, startY = 0, currentPull = 0, isStamped = false;
-    function stampOpen() {
+
+    function updateStamperPosition(pullY) {
+      stamperHandle.style.transform = `translateY(${pullY}px)`;
+      const ratio = Math.min(1, Math.max(0, pullY / MAX_PULL));
+      stamperShadow.style.transform = `scale(${(1.22 - ratio * 0.42).toFixed(2)})`;
+      stamperShadow.style.opacity = (0.22 + ratio * 0.36).toFixed(2);
+    }
+
+    function executeStampAndOpen() {
       if (isStamped) return; isStamped = true; isDragging = false;
-      stamperHandle.classList.add("is-pressing"); stamperHandle.style.transform = "translateY(90px)";
+      stamperHandle.classList.remove("is-returning"); stamperHandle.classList.add("is-pressing");
+      updateStamperPosition(MAX_PULL + 4);
       setTimeout(() => { sealStage.classList.add("is-stamped"); coverHint.style.opacity = "0"; }, 130);
-      setTimeout(() => { stamperHandle.classList.add("is-lifting"); stamperHandle.style.transform = "translateY(20px) scale(0.96)"; }, 360);
+      setTimeout(() => { stamperHandle.classList.remove("is-pressing"); stamperHandle.classList.add("is-lifting"); stamperHandle.style.transform = "translateY(20px) scale(0.96)"; }, 360);
       setTimeout(() => { coverOverlay.classList.add("is-opening"); document.body.classList.remove("cover-locked"); }, 1150);
       setTimeout(() => coverOverlay.remove(), 2100);
     }
-    stamperHandle.addEventListener("pointerdown", (e) => { if (isStamped) return; isDragging = true; startY = e.clientY - currentPull; stamperHandle.setPointerCapture(e.pointerId); });
-    window.addEventListener("pointermove", (e) => { if (!isDragging || isStamped) return; currentPull = Math.max(0, Math.min(92, e.clientY - startY)); stamperHandle.style.transform = `translateY(${currentPull}px)`; stamperShadow.style.opacity = String(0.22 + (currentPull / 92) * 0.36); if (currentPull >= 86) stampOpen(); });
-    window.addEventListener("pointerup", () => { if (!isDragging || isStamped) return; isDragging = false; if (currentPull < 6 || currentPull >= 66) stampOpen(); else { currentPull = 0; stamperHandle.classList.add("is-returning"); stamperHandle.style.transform = "translateY(0)"; } });
+
+    stamperHandle.addEventListener("pointerdown", (e) => { if (isStamped) return; isDragging = true; startY = e.clientY - currentPull; stamperHandle.classList.remove("is-returning"); stamperHandle.setPointerCapture(e.pointerId); });
+    window.addEventListener("pointermove", (e) => { if (!isDragging || isStamped) return; currentPull = Math.max(0, Math.min(MAX_PULL + 6, e.clientY - startY)); updateStamperPosition(currentPull); if (currentPull >= MAX_PULL) executeStampAndOpen(); });
+    window.addEventListener("pointerup", () => { if (!isDragging || isStamped) return; isDragging = false; if (currentPull < 6 || currentPull >= STAMP_THRESHOLD) executeStampAndOpen(); else { currentPull = 0; stamperHandle.classList.add("is-returning"); updateStamperPosition(0); } });
 
     // Tema
     const themeBtns = document.querySelectorAll("[data-set-theme]");
@@ -434,10 +549,27 @@
     themeBtns.forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
     applyTheme(localStorage.getItem("bensel_theme_v2") || "rose");
 
-    // 3B Dünya-Disko Topu + Hata Uyarısı
-    const globeStage = document.getElementById("globe-stage"), globeBtn = document.getElementById("disco-globe"), globeSpin = document.getElementById("globe-spin"), globeAlert = document.getElementById("globe-alert");
-    let angle = 0, vel = 0, dragging = false, lastX = 0, rafId = 0;
+    // Dünya-Disko Topu: Hızlı çevir → Rastgele şehir çıksın
+    const CITIES = [
+      { name: "İskenderun, Hatay", note: "Deniz kokusu, turunç ağaçları ve ev." },
+      { name: "İstanbul", note: "Vapur martıları ve bitmeyen şehir ritmi." },
+      { name: "Mardin", note: "Taş evlerden Mezopotamya’ya bakan gün batımı." },
+      { name: "Eskişehir", note: "Porsuk kıyısında genç, sakin bir akşam." },
+      { name: "İzmir", note: "Kordon’da rüzgâr ve geçmeyen yaz hissi." },
+      { name: "Lizbon, Portekiz", note: "Sarı tramvaylar ve yokuşlarda fado." },
+      { name: "Kyoto, Japonya", note: "Sessiz tapınaklar ve bambu yolları." },
+      { name: "Prag, Çekya", note: "Sisli köprüler ve eski kitapçı sokakları." },
+      { name: "Reykjavik, İzlanda", note: "Kuzey ışıkları altında sessiz gökyüzü." }
+    ];
+
+    const globeStage = document.getElementById("globe-stage"), globeBtn = document.getElementById("disco-globe"), globeSpin = document.getElementById("globe-spin"), cityResult = document.getElementById("city-result"), globeAlert = document.getElementById("globe-alert");
+    let angle = 0, vel = 0, dragging = false, lastX = 0, rafId = 0, cityPicked = false;
     const missingAssets = new Set();
+
+    function pickRandomCity() {
+      const c = CITIES[Math.floor(Math.random() * CITIES.length)];
+      cityResult.innerHTML = `<strong>${c.name}</strong><span>${c.note}</span>`;
+    }
 
     function showAssetAlert(name) {
       missingAssets.add(name);
@@ -446,22 +578,26 @@
     }
 
     function spinTick() {
-      if (!dragging && Math.abs(vel) > 0.08) {
-        angle += vel; vel *= 0.95;
+      if (!dragging && Math.abs(vel) > 0.15) {
+        angle += vel; vel *= 0.94;
         globeSpin.setAttribute("transform", `rotate(${angle.toFixed(1)} 50 50)`);
         rafId = requestAnimationFrame(spinTick);
-      } else rafId = 0;
+      } else {
+        rafId = 0;
+        if (!cityPicked) { cityPicked = true; pickRandomCity(); }
+        globeStage.classList.remove("is-lit");
+      }
     }
 
-    globeBtn.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; globeStage.classList.add("is-lit"); globeBtn.setPointerCapture(e.pointerId); });
-    window.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.65; angle += dx * 0.7; globeSpin.setAttribute("transform", `rotate(${angle.toFixed(1)} 50 50)`); });
-    window.addEventListener("pointerup", () => { if (!dragging) return; dragging = false; if (!rafId) rafId = requestAnimationFrame(spinTick); setTimeout(() => globeStage.classList.remove("is-lit"), 700); });
-    globeBtn.addEventListener("click", () => { vel = 9; globeStage.classList.add("is-lit"); if (!rafId) rafId = requestAnimationFrame(spinTick); setTimeout(() => globeStage.classList.remove("is-lit"), 1200); });
+    globeBtn.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; cityPicked = false; globeStage.classList.add("is-lit"); globeBtn.setPointerCapture(e.pointerId); });
+    window.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.9; angle += dx * 0.85; globeSpin.setAttribute("transform", `rotate(${angle.toFixed(1)} 50 50)`); });
+    window.addEventListener("pointerup", () => { if (!dragging) return; dragging = false; if (Math.abs(vel) < 2) vel = 12; if (!rafId) rafId = requestAnimationFrame(spinTick); });
+    globeBtn.addEventListener("click", () => { if (dragging) return; cityPicked = false; vel = 16; globeStage.classList.add("is-lit"); if (!rafId) rafId = requestAnimationFrame(spinTick); });
 
-    // Veri
+    // İçerik
     const I18N = {
-      tr: { navEdu: "Eğitim", navVol: "Gönüllülük", navCert: "Sertifikalar", navSites: "Siteler", navContact: "İletişim", cvDownload: "CV İndir", cvPreview: "Önizle", heroTitle: "Merhaba, ben Hatice Nisa Ak.", heroBio: "İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümü 2. sınıf öğrencisiyim. Üniversitemdeki Sosyal Hizmet Kulübü'nde aktif olarak yer alıyor; insan hikâyelerini dinlemeyi, sahada olmayı ve gönüllü çalışmalarla topluma dokunmayı seviyorum. Burası benim dijital defterim.", noteLabel: "Defterden Bir Sayfa", nextNote: "↻ Rastgele not çek", globeHint: "Kenarına dokun / çevir", eduTitle: "Eğitim", eduDate: "Ekim 2025 – Devam ediyor", eduSchool: "İstanbul Sabahattin Zaim Üniversitesi", eduDesc: "Sosyal Hizmet Lisans Programı — 2. sınıf öğrencisi.", schoolSite: "Okulu incele →", volTitle: "Gönüllülük", certTitle: "Sertifikalar", sitesTitle: "Üzerinde Çalıştığım Siteler", visitSite: "Göz at →", bottomTitle: "Misafir Defteri & İletişim", contactCardTitle: "İletişim", contactCardDesc: "Akademik, gönüllülük veya proje paylaşımları için doğrudan ulaşabilirsin.", viewPhotos: (n) => `Fotoğrafları gör (${n}) ↗`, inspectCert: "Göz at" },
-      en: { navEdu: "Education", navVol: "Volunteering", navCert: "Certificates", navSites: "Sites", navContact: "Contact", cvDownload: "Download CV", cvPreview: "Preview", heroTitle: "Hi, I’m Hatice Nisa Ak.", heroBio: "Second-year Social Work student at Istanbul Sabahattin Zaim University and active member of the Social Work Club, sharing field notes and projects in my digital notebook.", noteLabel: "Notebook Page", nextNote: "↻ Random note", globeHint: "Touch edge / spin", eduTitle: "Education", eduDate: "Oct 2025 – Present", eduSchool: "Istanbul Sabahattin Zaim University", eduDesc: "Social Work B.A. Program — 2nd-year student.", schoolSite: "Visit university →", volTitle: "Volunteering", certTitle: "Certificates", sitesTitle: "Projects I’ve Built", visitSite: "Take a look →", bottomTitle: "Guestbook & Contact", contactCardTitle: "Contact", contactCardDesc: "Reach out for academic, volunteering, or project collaborations.", viewPhotos: (n) => `View photos (${n}) ↗`, inspectCert: "Take a look" }
+      tr: { navEdu: "Eğitim", navVol: "Gönüllülük", navCert: "Sertifikalar", navSites: "Siteler", navContact: "İletişim", cvDownload: "CV İndir", cvPreview: "Önizle", heroTitle: "Merhaba, ben Hatice Nisa Ak.", heroBio: "İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümü 2. sınıf öğrencisiyim. Üniversitemdeki Sosyal Hizmet Kulübü'nde aktif olarak yer alıyor; insan hikâyelerini dinlemeyi, sahada olmayı ve gönüllü çalışmalarla topluma dokunmayı seviyorum. Burası benim dijital defterim.", noteLabel: "Defterden Bir Sayfa", nextNote: "↻ Rastgele not çek", globeHint: "Hızlı çevir · şehir keşfet", eduTitle: "Eğitim", eduDate: "Ekim 2025 – Devam ediyor", eduSchool: "İstanbul Sabahattin Zaim Üniversitesi", eduDesc: "Sosyal Hizmet Lisans Programı — 2. sınıf öğrencisi.", schoolSite: "Okulu incele →", volTitle: "Gönüllülük", certTitle: "Sertifikalar", sitesTitle: "Üzerinde Çalıştığım Siteler", visitSite: "Göz at →", bottomTitle: "Misafir Defteri & İletişim", contactCardTitle: "İletişim", contactCardDesc: "Akademik, gönüllülük veya proje paylaşımları için doğrudan ulaşabilirsin.", viewPhotos: (n) => `Fotoğrafları gör (${n}) ↗`, inspectCert: "Göz at" },
+      en: { navEdu: "Education", navVol: "Volunteering", navCert: "Certificates", navSites: "Sites", navContact: "Contact", cvDownload: "Download CV", cvPreview: "Preview", heroTitle: "Hi, I’m Hatice Nisa Ak.", heroBio: "Second-year Social Work student at Istanbul Sabahattin Zaim University and active member of the Social Work Club, sharing field notes and projects in my digital notebook.", noteLabel: "Notebook Page", nextNote: "↻ Random note", globeHint: "Spin fast · pick a city", eduTitle: "Education", eduDate: "Oct 2025 – Present", eduSchool: "Istanbul Sabahattin Zaim University", eduDesc: "Social Work B.A. Program — 2nd-year student.", schoolSite: "Visit university →", volTitle: "Volunteering", certTitle: "Certificates", sitesTitle: "Projects I’ve Built", visitSite: "Take a look →", bottomTitle: "Guestbook & Contact", contactCardTitle: "Contact", contactCardDesc: "Reach out for academic, volunteering, or project collaborations.", viewPhotos: (n) => `View photos (${n}) ↗`, inspectCert: "Take a look" }
     };
 
     const NOTES = [
@@ -471,8 +607,8 @@
     ];
 
     const VOLUNTEERING = [
-      { date: { tr: "Eylül 2025", en: "Sep 2025" }, title: { tr: "TEGV — Gönüllü Eğitmen", en: "TEGV — Volunteer Educator" }, desc: { tr: "Siber zorbalık farkındalığı ve dijital güvenlik eğitimi.", en: "Cyberbullying awareness and digital safety sessions." }, tags: ["Eğitim", "Çocuk"], candidates: [["./tegv-1.png", "./tegv-1.jpg", "./assets/tegv-1.png"], ["./tegv-2.png", "./tegv-2.jpg", "./assets/tegv-2.png"]] },
-      { date: { tr: "Nisan – Mayıs 2026", en: "Apr – May 2026" }, title: { tr: "Yeşilay — Gönüllü", en: "Yeşilay — Volunteer" }, desc: { tr: "Sağlıklı yaşam ve farkındalık saha çalışmaları.", en: "Field outreach on awareness and healthy living." }, tags: ["Farkındalık", "Saha"], candidates: [["./yesilay-1.png", "./yesilay-1.jpg", "./assets/yesilay-1.png", "./Yeşilay-1.png"], ["./yesilay-2.png", "./yesilay-2.jpg", "./assets/yesilay-2.png", "./Yeşilay-2.png"]] }
+      { date: { tr: "Eylül 2025", en: "Sep 2025" }, title: { tr: "TEGV — Gönüllü Eğitmen", en: "TEGV — Volunteer Educator" }, desc: { tr: "Siber zorbalık farkındalığı ve dijital güvenlik eğitimi.", en: "Cyberbullying awareness and digital safety sessions." }, tags: ["Eğitim", "Çocuk"], candidates: [["./tegv-1.png", "./tegv-1.jpg", "./tegv-1.jpeg", "./assets/tegv-1.png"], ["./tegv-2.png", "./tegv-2.jpg", "./tegv-2.jpeg", "./assets/tegv-2.png"]] },
+      { date: { tr: "Nisan – Mayıs 2026", en: "Apr – May 2026" }, title: { tr: "Yeşilay — Gönüllü", en: "Yeşilay — Volunteer" }, desc: { tr: "Sağlıklı yaşam ve farkındalık saha çalışmaları.", en: "Field outreach on awareness and healthy living." }, tags: ["Farkındalık", "Saha"], candidates: [["./yesilay-1.png", "./yesilay-1.jpg", "./yesilay-1.jpeg", "./yesilay1.png", "./yesilay1.jpg", "./assets/yesilay-1.png", "./Yeşilay-1.png"], ["./yesilay-2.png", "./yesilay-2.jpg", "./yesilay-2.jpeg", "./yesilay2.png", "./yesilay2.jpg", "./assets/yesilay-2.png", "./Yeşilay-2.png"]] }
     ];
 
     const CERTIFICATES = [
@@ -510,7 +646,7 @@
               attempt += 1;
               if (attempt < paths.length) { img.src = paths[attempt]; return; }
               showAssetAlert(paths[0].replace("./", ""));
-              box.innerHTML = `<div class="photo-missing">Görsel bulunamadı: <strong>${paths[0].replace("./", "")}</strong><br>Dosya adını veya uzantısını (.png/.jpg) kontrol et.</div>`;
+              box.innerHTML = `<div class="photo-missing">Görsel bulunamadı: <strong>${paths[0].replace("./", "")}</strong><br>Repodaki tam dosya adını yazarsan eşleştireyim.</div>`;
             };
             box.appendChild(img);
             gg.appendChild(box);
@@ -554,7 +690,6 @@
 
     document.getElementById("lang-btn").addEventListener("click", () => { lang = lang === "tr" ? "en" : "tr"; applyLang(); });
     document.getElementById("next-note").addEventListener("click", () => { noteIndex = (noteIndex + 1) % NOTES.length; applyLang(); });
-
     document.getElementById("copy-email-btn").addEventListener("click", async () => {
       await navigator.clipboard?.writeText("050325043@std.izu.edu.tr");
       document.getElementById("copy-state").textContent = "Kopyalandı";
