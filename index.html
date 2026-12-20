@@ -92,7 +92,7 @@
     .hero h1 { font-family: Georgia, serif; font-size: clamp(1.75rem,4vw,2.25rem); font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
     .hero p { color: var(--muted); font-size: 1rem; }
 
-    /* Not Kartı + İnteraktif Şehir Çıkaran Küre */
+    /* Not Kartı + Gerçekçi 3B Disko Dünya Küresi */
     .note-row { display: grid; grid-template-columns: 1fr 228px; gap: 14px; align-items: stretch; margin-bottom: 28px; }
     .note-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .note-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); display: flex; justify-content: space-between; }
@@ -101,35 +101,46 @@
     .note-tag { font-size: 0.75rem; background: var(--tag-bg); color: var(--muted); padding: 3px 9px; border-radius: 6px; }
 
     .globe-box {
-      background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%), var(--card);
+      background:
+        radial-gradient(circle at 50% 26%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%),
+        var(--card);
       border: 1px solid var(--line); border-radius: 16px; padding: 12px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+      position: relative; overflow: hidden;
     }
-    .globe-stage { position: relative; width: 108px; height: 108px; display: flex; align-items: center; justify-content: center; }
-    .globe-rays {
-      position: absolute; inset: -8px; border-radius: 50%;
-      background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 38%, transparent) 0deg 6deg, transparent 6deg 24deg);
-      -webkit-mask: radial-gradient(circle, transparent 48%, #000 62%, transparent 100%);
-      mask: radial-gradient(circle, transparent 48%, #000 62%, transparent 100%);
-      opacity: 0; transform: scale(0.86) rotate(0deg); transition: opacity 0.25s ease, transform 0.45s ease; pointer-events: none;
+    .globe-stage { position: relative; width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; }
+    .disco-canvas {
+      width: 116px; height: 116px; border-radius: 50%; cursor: grab; touch-action: none; display: block;
+      filter: drop-shadow(0 12px 22px rgba(34, 10, 18, 0.28)); transition: transform 0.18s ease;
     }
-    .globe-stage.is-lit .globe-rays { opacity: 1; transform: scale(1.16) rotate(48deg); }
-    .disco-globe {
-      width: 92px; height: 92px; border-radius: 50%; cursor: grab; touch-action: none; border: none; background: none; padding: 0;
-      box-shadow: inset -12px -14px 20px rgba(0,0,0,0.4), inset 8px 8px 14px rgba(255,255,255,0.45), 0 10px 24px rgba(0,0,0,0.16);
-      transition: box-shadow 0.25s ease;
+    .disco-canvas:active { cursor: grabbing; transform: scale(1.03); }
+    .sparkle-layer { position: absolute; inset: -14px; pointer-events: none; overflow: visible; }
+    .spark-star {
+      position: absolute; width: 14px; height: 14px; opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3) rotate(0deg); transition: opacity 0.2s ease;
     }
-    .disco-globe:active { cursor: grabbing; }
-    .globe-stage.is-lit .disco-globe {
-      box-shadow: inset -10px -12px 18px rgba(0,0,0,0.28), inset 8px 8px 18px rgba(255,255,255,0.75), 0 0 28px color-mix(in srgb, var(--accent) 70%, transparent);
+    .spark-star::before, .spark-star::after {
+      content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      background: #fff9fc; border-radius: 999px; box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
     }
-    .globe-hint { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
-    .city-result {
-      font-size: 0.76rem; line-height: 1.35; padding: 6px 9px; border-radius: 10px;
-      background: var(--bg); border: 1px dashed var(--line); color: var(--text); width: 100%; min-height: 44px;
-      display: flex; flex-direction: column; justify-content: center;
+    .spark-star::before { width: 100%; height: 2px; }
+    .spark-star::after  { width: 2px; height: 100%; }
+    .globe-stage.is-spinning .spark-star { animation: starTwinkle 0.9s ease-in-out infinite; }
+    .spark-star:nth-child(1) { left: 16%; top: 20%; animation-delay: 0s; }
+    .spark-star:nth-child(2) { left: 86%; top: 24%; width: 18px; height: 18px; animation-delay: 0.18s; }
+    .spark-star:nth-child(3) { left: 90%; top: 76%; width: 12px; height: 12px; animation-delay: 0.36s; }
+    .spark-star:nth-child(4) { left: 14%; top: 78%; width: 16px; height: 16px; animation-delay: 0.54s; }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.45) rotate(0deg); }
+      50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.18) rotate(45deg); }
     }
-    .city-result strong { font-size: 0.8rem; color: var(--accent); }
+    .city-teaser {
+      width: 100%; min-height: 52px; padding: 7px 10px; border-radius: 12px;
+      background: var(--bg); border: 1px dashed var(--line);
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    }
+    .city-teaser strong { font-size: 0.79rem; color: var(--accent); letter-spacing: 0.2px; }
+    .city-teaser span { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
     .globe-alert { font-size: 0.68rem; color: #9e2a42; background: #fde8ed; border: 1px solid #f3b8c5; border-radius: 8px; padding: 3px 7px; display: none; width: 100%; }
     .globe-alert.show { display: block; }
 
@@ -141,10 +152,7 @@
       text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between;
       text-align: left; width: 100%; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .item-card:hover {
-      transform: translateY(-3px); border-color: var(--accent);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-    }
+    .item-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06); }
     .item-card.edu-link { flex-direction: row; align-items: center; gap: 14px; }
     button.item-card.vol-card { cursor: pointer; border-left: 4px solid var(--accent); }
     .item-meta { font-size: 0.77rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
@@ -158,9 +166,7 @@
       border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
       cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
-    .item-card:hover .edge-link, .item-card:hover .visit-chip {
-      transform: translateX(2px); border-color: var(--accent);
-    }
+    .item-card:hover .edge-link, .item-card:hover .visit-chip { transform: translateX(2px); border-color: var(--accent); }
     .visit-chip:hover { background: var(--accent); color: var(--accent-text); }
     .edu-side-btn { flex-shrink: 0; text-decoration: none; }
 
@@ -361,36 +367,18 @@
 
       <div class="globe-box">
         <div id="globe-stage" class="globe-stage">
-          <div class="globe-rays" aria-hidden="true"></div>
-          <button id="disco-globe" class="disco-globe" type="button" aria-label="Hızlı çevir, rastgele şehir keşfet">
-            <svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true">
-              <defs>
-                <radialGradient id="globeSphere" cx="32%" cy="28%" r="72%">
-                  <stop offset="0%" stop-color="#fff8fb"/><stop offset="28%" stop-color="#d8859a"/><stop offset="68%" stop-color="#7c3648"/><stop offset="100%" stop-color="#33151d"/>
-                </radialGradient>
-                <clipPath id="globeClip"><circle cx="50" cy="50" r="46"/></clipPath>
-              </defs>
-              <circle cx="50" cy="50" r="46" fill="url(#globeSphere)"/>
-              <g id="globe-spin" clip-path="url(#globeClip)">
-                <path d="M18,34 Q30,24 44,32 Q39,46 27,48 Z" fill="rgba(255,235,242,0.34)"/>
-                <path d="M56,28 Q74,23 84,36 Q74,52 60,46 Z" fill="rgba(255,235,242,0.30)"/>
-                <path d="M58,56 Q72,54 76,70 Q64,80 55,68 Z" fill="rgba(255,235,242,0.28)"/>
-                <g fill="rgba(255,255,255,0.72)">
-                  <rect x="24" y="18" width="6" height="4" rx="1"/><rect x="36" y="14" width="7" height="4" rx="1"/><rect x="52" y="13" width="6" height="4" rx="1"/><rect x="67" y="18" width="6" height="4" rx="1"/>
-                  <rect x="16" y="34" width="6" height="4" rx="1"/><rect x="32" y="38" width="7" height="4" rx="1"/><rect x="48" y="36" width="6" height="4" rx="1"/><rect x="66" y="38" width="7" height="4" rx="1"/><rect x="80" y="42" width="6" height="4" rx="1"/>
-                  <rect x="20" y="56" width="6" height="4" rx="1"/><rect x="38" y="58" width="7" height="4" rx="1"/><rect x="54" y="60" width="6" height="4" rx="1"/><rect x="72" y="58" width="6" height="4" rx="1"/>
-                  <rect x="30" y="76" width="6" height="4" rx="1"/><rect x="47" y="78" width="7" height="4" rx="1"/><rect x="63" y="74" width="6" height="4" rx="1"/>
-                </g>
-                <g fill="none" stroke="rgba(255,245,250,0.42)" stroke-width="0.9">
-                  <ellipse cx="50" cy="50" rx="46" ry="18"/><ellipse cx="50" cy="50" rx="46" ry="34"/><ellipse cx="50" cy="50" rx="22" ry="46"/><ellipse cx="50" cy="50" rx="38" ry="46"/>
-                </g>
-              </g>
-              <ellipse cx="34" cy="24" rx="13" ry="7" fill="rgba(255,255,255,0.35)" transform="rotate(-24 34 24)"/>
-            </svg>
-          </button>
+          <div class="sparkle-layer" aria-hidden="true">
+            <i class="spark-star"></i>
+            <i class="spark-star"></i>
+            <i class="spark-star"></i>
+            <i class="spark-star"></i>
+          </div>
+          <canvas id="disco-canvas" class="disco-canvas" width="232" height="232" aria-label="Gerçekçi disko dünya küresi"></canvas>
         </div>
-        <span class="globe-hint" data-i18n="globeHint">Hızlı çevir · şehir keşfet</span>
-        <div id="city-result" class="city-result"><strong>Küre hazır</strong><span>Çevirince rastgele bir şehir çıkar</span></div>
+        <div id="city-result" class="city-teaser">
+          <strong>Hangi şehrin defterine düşeceksin?</strong>
+          <span>Küreyi çevir · ışık kırılınca durak belli olur</span>
+        </div>
         <div id="globe-alert" class="globe-alert"></div>
       </div>
     </section>
@@ -549,27 +537,26 @@
     themeBtns.forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
     applyTheme(localStorage.getItem("bensel_theme_v2") || "rose");
 
-    // Dünya-Disko Topu: Hızlı çevir → Rastgele şehir çıksın
+    // Gerçekçi 3B Disko Dünya Küresi (Canvas) + Şehir Keşfi
     const CITIES = [
-      { name: "İskenderun, Hatay", note: "Deniz kokusu, turunç ağaçları ve ev." },
-      { name: "İstanbul", note: "Vapur martıları ve bitmeyen şehir ritmi." },
-      { name: "Mardin", note: "Taş evlerden Mezopotamya’ya bakan gün batımı." },
-      { name: "Eskişehir", note: "Porsuk kıyısında genç, sakin bir akşam." },
-      { name: "İzmir", note: "Kordon’da rüzgâr ve geçmeyen yaz hissi." },
-      { name: "Lizbon, Portekiz", note: "Sarı tramvaylar ve yokuşlarda fado." },
-      { name: "Kyoto, Japonya", note: "Sessiz tapınaklar ve bambu yolları." },
-      { name: "Prag, Çekya", note: "Sisli köprüler ve eski kitapçı sokakları." },
-      { name: "Reykjavik, İzlanda", note: "Kuzey ışıkları altında sessiz gökyüzü." }
+      { name: "İskenderun · Hatay", note: "Turunç kokusu, rüzgâr ve eve dönüş." },
+      { name: "İstanbul · Boğaz", note: "Vapur ışıkları ve gece yarısı notları." },
+      { name: "Lizbon · Alfama", note: "Yokuşlarda yankılanan eski bir şarkı." },
+      { name: "Kyoto · Arashiyama", note: "Sessiz adımlar ve çay buharı." },
+      { name: "Mardin · Taş Sokak", note: "Güneşin son bakır tonu." },
+      { name: "Prag · Vltava", note: "Sisli köprüde yarım kalmış cümle." },
+      { name: "Napoli · Sahil", note: "Tuzlu hava ve yüksek sesli kahkahalar." },
+      { name: "Reykjavik · Kuzey", note: "Karanlıkta ansızın yanan yeşil perde." }
     ];
 
-    const globeStage = document.getElementById("globe-stage"), globeBtn = document.getElementById("disco-globe"), globeSpin = document.getElementById("globe-spin"), cityResult = document.getElementById("city-result"), globeAlert = document.getElementById("globe-alert");
-    let angle = 0, vel = 0, dragging = false, lastX = 0, rafId = 0, cityPicked = false;
+    const discoCanvas = document.getElementById("disco-canvas");
+    const dctx = discoCanvas.getContext("2d");
+    const globeStage = document.getElementById("globe-stage");
+    const cityResult = document.getElementById("city-result");
+    const globeAlert = document.getElementById("globe-alert");
     const missingAssets = new Set();
 
-    function pickRandomCity() {
-      const c = CITIES[Math.floor(Math.random() * CITIES.length)];
-      cityResult.innerHTML = `<strong>${c.name}</strong><span>${c.note}</span>`;
-    }
+    let spinPhase = 0, spinVel = 0.014, gDragging = false, gLastX = 0, gPicked = false;
 
     function showAssetAlert(name) {
       missingAssets.add(name);
@@ -577,27 +564,104 @@
       globeAlert.classList.add("show");
     }
 
-    function spinTick() {
-      if (!dragging && Math.abs(vel) > 0.15) {
-        angle += vel; vel *= 0.94;
-        globeSpin.setAttribute("transform", `rotate(${angle.toFixed(1)} 50 50)`);
-        rafId = requestAnimationFrame(spinTick);
-      } else {
-        rafId = 0;
-        if (!cityPicked) { cityPicked = true; pickRandomCity(); }
-        globeStage.classList.remove("is-lit");
+    function drawDiscoBall(timeMs) {
+      const w = discoCanvas.width, h = discoCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.44;
+      dctx.clearRect(0, 0, w, h);
+
+      const halo = dctx.createRadialGradient(cx, cy, r * 0.72, cx, cy, r * 1.24);
+      halo.addColorStop(0, "rgba(255, 226, 235, 0.24)");
+      halo.addColorStop(1, "rgba(255, 226, 235, 0)");
+      dctx.fillStyle = halo;
+      dctx.beginPath(); dctx.arc(cx, cy, r * 1.24, 0, Math.PI * 2); dctx.fill();
+
+      dctx.save();
+      dctx.beginPath(); dctx.arc(cx, cy, r, 0, Math.PI * 2); dctx.clip();
+
+      const baseGrad = dctx.createRadialGradient(cx - r * 0.35, cy - r * 0.38, r * 0.08, cx, cy, r * 1.05);
+      baseGrad.addColorStop(0, "#fff7fa"); baseGrad.addColorStop(0.32, "#c8788d"); baseGrad.addColorStop(0.75, "#5c2535"); baseGrad.addColorStop(1, "#240d14");
+      dctx.fillStyle = baseGrad;
+      dctx.fillRect(0, 0, w, h);
+
+      const rows = 13;
+      for (let row = 0; row < rows; row++) {
+        const v = (row + 0.5) / rows;
+        const lat = (v - 0.5) * Math.PI;
+        const y = cy + Math.sin(lat) * r;
+        const rowRadius = Math.cos(lat) * r;
+        const tileH = Math.max(4, (Math.PI * r / rows) * 0.84);
+        const cols = Math.max(6, Math.round((rowRadius / r) * 20));
+
+        for (let col = 0; col < cols; col++) {
+          const lon = (col / cols) * Math.PI * 2 + spinPhase + (row % 2) * (Math.PI / cols);
+          const x3d = Math.cos(lat) * Math.cos(lon);
+          const z3d = Math.cos(lat) * Math.sin(lon);
+          if (z3d < -0.15) continue;
+
+          const x = cx + x3d * r;
+          const tileW = Math.max(3, (rowRadius * Math.PI * 2 / cols) * 0.82);
+          const lightDot = Math.max(0, x3d * -0.58 + Math.sin(lat) * -0.55 + z3d * 0.62);
+          const shimmer = 0.5 + 0.5 * Math.sin(timeMs * 0.005 + row * 1.7 + col * 2.3);
+          const spec = Math.pow(lightDot, 2.2) * (0.65 + 0.35 * shimmer);
+
+          const shade = Math.round(70 + spec * 185);
+          dctx.fillStyle = `rgba(${Math.min(255, shade + 14)}, ${Math.min(255, Math.round(shade * 0.88))}, ${Math.min(255, Math.round(shade * 0.93))}, ${0.42 + z3d * 0.52})`;
+          dctx.fillRect(x - tileW / 2, y - tileH / 2, tileW, tileH);
+
+          if (spec > 0.52) {
+            dctx.fillStyle = `rgba(255, 255, 255, ${(spec - 0.35) * 0.9})`;
+            dctx.fillRect(x - tileW * 0.24, y - tileH * 0.24, tileW * 0.48, tileH * 0.48);
+          }
+        }
       }
+
+      const gloss = dctx.createRadialGradient(cx - r * 0.34, cy - r * 0.36, 2, cx - r * 0.34, cy - r * 0.36, r * 0.55);
+      gloss.addColorStop(0, "rgba(255, 255, 255, 0.55)"); gloss.addColorStop(0.5, "rgba(255, 255, 255, 0.12)"); gloss.addColorStop(1, "rgba(255, 255, 255, 0)");
+      dctx.fillStyle = gloss;
+      dctx.beginPath(); dctx.arc(cx - r * 0.25, cy - r * 0.25, r * 0.65, 0, Math.PI * 2); dctx.fill();
+      dctx.restore();
+
+      const intensity = Math.min(1, Math.abs(spinVel) * 14);
+      if (intensity > 0.12) {
+        dctx.save();
+        dctx.strokeStyle = `rgba(255, 248, 252, ${intensity * 0.42})`;
+        dctx.lineWidth = 2;
+        for (let i = 0; i < 4; i++) {
+          const ang = timeMs * 0.002 + i * (Math.PI / 2);
+          dctx.beginPath();
+          dctx.moveTo(cx + Math.cos(ang) * r * 0.7, cy + Math.sin(ang) * r * 0.7);
+          dctx.lineTo(cx + Math.cos(ang) * r * 1.18, cy + Math.sin(ang) * r * 1.18);
+          dctx.stroke();
+        }
+        dctx.restore();
+      }
+
+      if (!gDragging) {
+        spinPhase += spinVel;
+        spinVel *= 0.988;
+        if (Math.abs(spinVel) < 0.012) {
+          spinVel = 0.012;
+          globeStage.classList.remove("is-spinning");
+          if (!gPicked) {
+            gPicked = true;
+            const pick = CITIES[Math.floor(Math.random() * CITIES.length)];
+            cityResult.innerHTML = `<strong>${pick.name}</strong><span>${pick.note}</span>`;
+          }
+        }
+      }
+
+      requestAnimationFrame(drawDiscoBall);
     }
 
-    globeBtn.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; cityPicked = false; globeStage.classList.add("is-lit"); globeBtn.setPointerCapture(e.pointerId); });
-    window.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.9; angle += dx * 0.85; globeSpin.setAttribute("transform", `rotate(${angle.toFixed(1)} 50 50)`); });
-    window.addEventListener("pointerup", () => { if (!dragging) return; dragging = false; if (Math.abs(vel) < 2) vel = 12; if (!rafId) rafId = requestAnimationFrame(spinTick); });
-    globeBtn.addEventListener("click", () => { if (dragging) return; cityPicked = false; vel = 16; globeStage.classList.add("is-lit"); if (!rafId) rafId = requestAnimationFrame(spinTick); });
+    discoCanvas.addEventListener("pointerdown", (e) => { gDragging = true; gLastX = e.clientX; gPicked = false; globeStage.classList.add("is-spinning"); discoCanvas.setPointerCapture(e.pointerId); });
+    window.addEventListener("pointermove", (e) => { if (!gDragging) return; const dx = e.clientX - gLastX; gLastX = e.clientX; spinPhase += dx * 0.025; spinVel = Math.max(-0.26, Math.min(0.26, dx * 0.022)); });
+    window.addEventListener("pointerup", () => { if (!gDragging) return; gDragging = false; if (Math.abs(spinVel) < 0.05) spinVel = 0.12; });
+    discoCanvas.addEventListener("click", () => { gPicked = false; spinVel = 0.18; globeStage.classList.add("is-spinning"); });
+    requestAnimationFrame(drawDiscoBall);
 
     // İçerik
     const I18N = {
-      tr: { navEdu: "Eğitim", navVol: "Gönüllülük", navCert: "Sertifikalar", navSites: "Siteler", navContact: "İletişim", cvDownload: "CV İndir", cvPreview: "Önizle", heroTitle: "Merhaba, ben Hatice Nisa Ak.", heroBio: "İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümü 2. sınıf öğrencisiyim. Üniversitemdeki Sosyal Hizmet Kulübü'nde aktif olarak yer alıyor; insan hikâyelerini dinlemeyi, sahada olmayı ve gönüllü çalışmalarla topluma dokunmayı seviyorum. Burası benim dijital defterim.", noteLabel: "Defterden Bir Sayfa", nextNote: "↻ Rastgele not çek", globeHint: "Hızlı çevir · şehir keşfet", eduTitle: "Eğitim", eduDate: "Ekim 2025 – Devam ediyor", eduSchool: "İstanbul Sabahattin Zaim Üniversitesi", eduDesc: "Sosyal Hizmet Lisans Programı — 2. sınıf öğrencisi.", schoolSite: "Okulu incele →", volTitle: "Gönüllülük", certTitle: "Sertifikalar", sitesTitle: "Üzerinde Çalıştığım Siteler", visitSite: "Göz at →", bottomTitle: "Misafir Defteri & İletişim", contactCardTitle: "İletişim", contactCardDesc: "Akademik, gönüllülük veya proje paylaşımları için doğrudan ulaşabilirsin.", viewPhotos: (n) => `Fotoğrafları gör (${n}) ↗`, inspectCert: "Göz at" },
-      en: { navEdu: "Education", navVol: "Volunteering", navCert: "Certificates", navSites: "Sites", navContact: "Contact", cvDownload: "Download CV", cvPreview: "Preview", heroTitle: "Hi, I’m Hatice Nisa Ak.", heroBio: "Second-year Social Work student at Istanbul Sabahattin Zaim University and active member of the Social Work Club, sharing field notes and projects in my digital notebook.", noteLabel: "Notebook Page", nextNote: "↻ Random note", globeHint: "Spin fast · pick a city", eduTitle: "Education", eduDate: "Oct 2025 – Present", eduSchool: "Istanbul Sabahattin Zaim University", eduDesc: "Social Work B.A. Program — 2nd-year student.", schoolSite: "Visit university →", volTitle: "Volunteering", certTitle: "Certificates", sitesTitle: "Projects I’ve Built", visitSite: "Take a look →", bottomTitle: "Guestbook & Contact", contactCardTitle: "Contact", contactCardDesc: "Reach out for academic, volunteering, or project collaborations.", viewPhotos: (n) => `View photos (${n}) ↗`, inspectCert: "Take a look" }
+      tr: { navEdu: "Eğitim", navVol: "Gönüllülük", navCert: "Sertifikalar", navSites: "Siteler", navContact: "İletişim", cvDownload: "CV İndir", cvPreview: "Önizle", heroTitle: "Merhaba, ben Hatice Nisa Ak.", heroBio: "İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümü 2. sınıf öğrencisiyim. Üniversitemdeki Sosyal Hizmet Kulübü'nde aktif olarak yer alıyor; insan hikâyelerini dinlemeyi, sahada olmayı ve gönüllü çalışmalarla topluma dokunmayı seviyorum. Burası benim dijital defterim.", noteLabel: "Defterden Bir Sayfa", nextNote: "↻ Rastgele not çek", eduTitle: "Eğitim", eduDate: "Ekim 2025 – Devam ediyor", eduSchool: "İstanbul Sabahattin Zaim Üniversitesi", eduDesc: "Sosyal Hizmet Lisans Programı — 2. sınıf öğrencisi.", schoolSite: "Okulu incele →", volTitle: "Gönüllülük", certTitle: "Sertifikalar", sitesTitle: "Üzerinde Çalıştığım Siteler", visitSite: "Göz at →", bottomTitle: "Misafir Defteri & İletişim", contactCardTitle: "İletişim", contactCardDesc: "Akademik, gönüllülük veya proje paylaşımları için doğrudan ulaşabilirsin.", viewPhotos: (n) => `Fotoğrafları gör (${n}) ↗`, inspectCert: "Göz at" },
+      en: { navEdu: "Education", navVol: "Volunteering", navCert: "Certificates", navSites: "Sites", navContact: "Contact", cvDownload: "Download CV", cvPreview: "Preview", heroTitle: "Hi, I’m Hatice Nisa Ak.", heroBio: "Second-year Social Work student at Istanbul Sabahattin Zaim University and active member of the Social Work Club, sharing field notes and projects in my digital notebook.", noteLabel: "Notebook Page", nextNote: "↻ Random note", eduTitle: "Education", eduDate: "Oct 2025 – Present", eduSchool: "Istanbul Sabahattin Zaim University", eduDesc: "Social Work B.A. Program — 2nd-year student.", schoolSite: "Visit university →", volTitle: "Volunteering", certTitle: "Certificates", sitesTitle: "Projects I’ve Built", visitSite: "Take a look →", bottomTitle: "Guestbook & Contact", contactCardTitle: "Contact", contactCardDesc: "Reach out for academic, volunteering, or project collaborations.", viewPhotos: (n) => `View photos (${n}) ↗`, inspectCert: "Take a look" }
     };
 
     const NOTES = [
